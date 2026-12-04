@@ -1,0 +1,20 @@
+def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
+    diameter =0
+
+    def height(root):
+        nonlocal diameter  #Allows inner function to update outer variable
+            
+        if root is None:
+            return 0
+            
+        lh = height(root.left)
+        rh = height(root.right)
+            
+            
+        diameter = max(diameter , rh+ lh)  #calculating the diameter at each node and updating the maximum diameter found so far
+            
+        return 1+ max(rh , lh)
+        
+    height(root)
+        
+    return diameter
